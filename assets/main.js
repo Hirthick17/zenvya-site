@@ -28,7 +28,7 @@ document.addEventListener('mousemove', e => {
 ────────────────────────────────────────── */
 const titleEl = document.getElementById('htitle');
 const lets = [];
-'ZENVIA'.split('').forEach((ch, i) => {
+'ZENVYA'.split('').forEach((ch, i) => {
   const s = document.createElement('span');
   s.className = 'h-let'; s.textContent = ch;
   s.style.animationDelay = (0.55 + i * 0.09) + 's';
@@ -343,7 +343,8 @@ function getMoonTarget(){
   const aboutEl = document.getElementById('about');
   const aboutTop = aboutEl.offsetTop;
   const aboutMid = aboutTop + aboutEl.offsetHeight*0.5 - vh*0.5;
-  const services = document.getElementById('services').offsetTop;
+  // fully faded before the services chapter rises (its stage is transparent)
+  const services = document.getElementById('services').offsetTop - vh*.6;
 
   // segments
   // 0 → vh (hero scroll-out): center, slightly larger
@@ -416,138 +417,6 @@ document.addEventListener('mousemove', () => {
 });
 
 /* ──────────────────────────────────────────
-   WORK RAIL — continuous marquee, duplicated for seamless loop
-────────────────────────────────────────── */
-const PROJECTS = [
-  {name:'London Business School',type:'Education · Global Brand',brief:'Executive brand presence · Digital',year:'2025',color:'#9dc6ff',bg:'linear-gradient(160deg,#040e2e 0%,#091c52 50%,#020a1e 100%)',mark:'LBS',markStyle:'font-size:82px;font-weight:900;color:rgba(157,198,255,.28);letter-spacing:.02em'},
-  {name:'Lotte Peperro',type:'F&B · European Café',brief:'Brand launch · Social identity',year:'2025',color:'#f4a02b',bg:'linear-gradient(160deg,#2a1004 0%,#4a2808 50%,#1a0a02 100%)',mark:'LP',markStyle:'font-size:80px;font-weight:300;color:rgba(244,160,43,.30);letter-spacing:.06em;font-family:Cormorant Garamond,serif'},
-  {name:'Creative Dignity',type:'Social Impact · Brand',brief:'Mission-led identity · Visibility',year:'2025',color:'#00A86B',bg:'linear-gradient(160deg,#041e10 0%,#0a3820 50%,#020e08 100%)',mark:'CD',markStyle:'font-size:80px;font-weight:800;color:rgba(0,168,107,.28);letter-spacing:-.04em'},
-  {name:'AIACA',type:'Artisans · Heritage NGO',brief:'Craft storytelling · Reach',year:'2025',color:'#e8c876',bg:'linear-gradient(160deg,#1e1604 0%,#342a08 50%,#100c02 100%)',mark:'AIACA',markStyle:'font-size:52px;font-weight:400;color:rgba(232,200,118,.28);letter-spacing:.08em;font-family:Cormorant Garamond,serif'},
-  {name:'Via Monte Milano',type:'Luxury Fashion · Italian',brief:'Premium positioning · Identity',year:'2025',color:'#dfe6ee',bg:'linear-gradient(160deg,#0a0a14 0%,#161624 50%,#060608 100%)',mark:'VMM',markStyle:'font-size:64px;font-weight:800;color:rgba(223,230,238,.22);letter-spacing:.04em'},
-  {name:'Urli House',type:'Home Décor · Artisan',brief:'Lifestyle brand launch · Social',year:'2025',color:'#c9a253',bg:'linear-gradient(160deg,#1a1004 0%,#2e1e08 50%,#0e0802 100%)',mark:'URLI',markStyle:'font-size:70px;font-weight:800;color:rgba(201,162,83,.28);letter-spacing:-.03em'},
-  {name:'Curry & Wok',type:'F&B · Asian Fusion',brief:'Social media · Brand engagement',year:'2025',color:'#ff7a5c',bg:'linear-gradient(160deg,#3a1206 0%,#5a1e0c 50%,#220a04 100%)',mark:'C&W',markStyle:'font-size:66px;font-weight:800;color:rgba(255,140,90,.42);letter-spacing:-.03em;font-style:italic'},
-  {name:'Xalapa',type:'F&B · Mexican Activation',brief:'40% conversion uplift · 0→1 brand build',year:'2025',color:'#FFC72C',bg:'linear-gradient(160deg,#1E5631 0%,#2E7D4F 55%,#153D25 100%)',mark:'XALAPA',markStyle:"font-size:54px;font-weight:900;color:rgba(255,199,44,.42);letter-spacing:-.02em;font-family:'Archivo',sans-serif",cs:'cs-xalapa',acc:'#FFC72C',ink:'#14301C'},
-  {name:'SFN Fight Night',type:'MMA · Combat Sports',brief:'10K+ organic reel views · Sponsor-ready brand',year:'2025',color:'#F5C518',bg:'linear-gradient(160deg,#2A1410 0%,#4A1E14 55%,#140806 100%)',mark:'SFN',markStyle:"font-size:76px;font-weight:900;color:rgba(245,197,24,.38);letter-spacing:-.02em;font-family:'Archivo',sans-serif",cs:'cs-sfn',acc:'#F5C518',ink:'#1A1206'},
-  {name:'Vaishali Agarwal',type:'Fashion · Couture & PR',brief:'672K+ views · 50+ couture leads',year:'2025',color:'#d4b366',bg:'linear-gradient(160deg,#1a0f02 0%,#2e1c08 50%,#0e0801 100%)',mark:'VA',markStyle:'font-size:74px;font-weight:300;color:rgba(212,179,102,.32);letter-spacing:.06em;font-family:Cormorant Garamond,serif'},
-  {name:'Kaalii',type:'Fashion · Heritage Label',brief:'Brand identity · Storytelling',year:'2025',color:'#e8c876',bg:'linear-gradient(160deg,#201404 0%,#382408 50%,#120c02 100%)',mark:'KAALII',markStyle:'font-size:48px;font-weight:700;color:rgba(232,200,118,.30);letter-spacing:.1em;font-family:Cormorant Garamond,serif'},
-  {name:'Fquad',type:'Architecture · Interior',brief:'45% reach lift · 30–40 leads',year:'2025',color:'#9dc6ff',bg:'linear-gradient(160deg,#04102e 0%,#081e52 50%,#02081e 100%)',mark:'F.QUAD',markStyle:'font-size:54px;font-weight:800;color:rgba(140,200,255,.28);letter-spacing:-.04em'},
-  {name:'Traditionally In',type:'Fashion · Indian Heritage',brief:'Cultural identity · Growth',year:'2025',color:'#fff',bg:'linear-gradient(160deg,#0d1a5c 0%,#1a2e8a 50%,#080e3a 100%)',mark:'TI',markStyle:'font-size:80px;font-weight:800;color:rgba(255,255,255,.18);letter-spacing:.04em'},
-];
-
-function cardHTML(p){
-  const art = p.logo
-    ? `<div style="width:74%;max-width:240px;aspect-ratio:16/10;border-radius:16px;overflow:hidden;background:${p.logoBg||'#172e8a'};box-shadow:0 16px 44px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center">
-         <img src="${ASSET_BASE}${p.logo}" alt="${p.name}" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:contain;display:block"/>
-       </div>`
-    : `<span style="font-family:'Inter Tight',sans-serif;user-select:none;${p.markStyle}">${p.mark}</span>`;
-  return `<div class="pc${p.cs ? ' has-cs' : ''}"${p.cs ? ` data-cs="${p.cs}" style="--cacc:${p.acc};--cink:${p.ink}"` : ''}>
-    <div class="pb" style="background:${p.bg}">
-      ${art}
-    </div>
-    <div class="po"></div>
-    <span class="py">${p.year}</span>
-    <div class="p-arr"><svg viewBox="0 0 24 24"><line x1="5" y1="19" x2="19" y2="5"/><polyline points="9 5 19 5 19 15"/></svg></div>
-    <div class="pbd">
-      <span class="pbr-divider" style="background:${p.color}"></span>
-      <div class="pt" style="color:${p.color}">${p.type}</div>
-      <div class="pn">${p.name}</div>
-      <div class="pbr">${p.brief}</div>
-    </div>
-  </div>`;
-}
-
-const rail=document.getElementById('rail');
-const stream = PROJECTS.concat(PROJECTS).map(cardHTML).join('');
-rail.innerHTML = stream;
-
-/* ──────────────────────────────────────────
-   WORK RAIL — gentle auto-flow plus manual
-   control: drag, trackpad swipe, or arrows;
-   lerped for a smooth, weighted feel;
-   infinite wrap
-────────────────────────────────────────── */
-const railW = document.getElementById('rail-w');
-const RAIL_SPEED = 42;      // auto-flow px/s
-const RAIL_RESUME = 2.4;    // seconds of stillness before auto-flow resumes
-let railX = 0, railTX = 0, railHalf = 0;
-let railDrag = false, railCaptured = false, railMoved = 0, railLastX = 0, railVel = 0;
-let railHover = false, railIdle = RAIL_RESUME + 1, railTs = null;
-
-function railMeasure(){ railHalf = rail.scrollWidth / 2; }
-railMeasure();
-window.addEventListener('load', railMeasure);
-window.addEventListener('resize', railMeasure);
-
-function railLoop(ts){
-  if(railTs === null) railTs = ts;
-  const dt = Math.min(.05, (ts - railTs) / 1000); railTs = ts;
-  // auto-flow drifts the rail whenever the visitor isn't interacting
-  if(!railDrag && !railHover){
-    railIdle += dt;
-    if(railIdle > RAIL_RESUME) railTX -= RAIL_SPEED * dt;
-  }
-  railX += (railTX - railX) * 0.09;
-  if(Math.abs(railTX - railX) < .05) railX = railTX;
-  // seamless wrap — shift both values by half the duplicated stream
-  if(railHalf > 0){
-    if(railX < -railHalf){ railX += railHalf; railTX += railHalf; }
-    if(railX > 0){ railX -= railHalf; railTX -= railHalf; }
-  }
-  rail.style.transform = `translate3d(${railX}px,0,0)`;
-  requestAnimationFrame(railLoop);
-}
-requestAnimationFrame(railLoop);
-
-railW.addEventListener('pointerenter', () => { railHover = true; });
-railW.addEventListener('pointerleave', () => { railHover = false; });
-
-railW.addEventListener('pointerdown', e => {
-  railDrag = true; railCaptured = false; railMoved = 0; railVel = 0; railLastX = e.clientX;
-});
-railW.addEventListener('pointermove', e => {
-  if(!railDrag) return;
-  const dx = e.clientX - railLastX;
-  railLastX = e.clientX;
-  railTX += dx; railVel = dx; railMoved += Math.abs(dx);
-  // capture only once it's clearly a drag — capturing on pointerdown would
-  // retarget the click and stop case-study cards from opening
-  if(railMoved > 8 && !railCaptured){
-    railCaptured = true;
-    railW.classList.add('dragging');
-    railW.setPointerCapture(e.pointerId);
-  }
-});
-function railRelease(){
-  if(!railDrag) return;
-  railDrag = false; railIdle = 0;
-  railW.classList.remove('dragging');
-  if(railCaptured) railTX += railVel * 14; // momentum glide
-}
-railW.addEventListener('pointerup', railRelease);
-railW.addEventListener('pointercancel', railRelease);
-
-// horizontal trackpad swipe scrolls the rail; vertical wheel keeps scrolling the page
-railW.addEventListener('wheel', e => {
-  if(Math.abs(e.deltaX) > Math.abs(e.deltaY)){
-    e.preventDefault();
-    railTX -= e.deltaX;
-    railIdle = 0;
-  }
-}, {passive:false});
-
-// arrows step one card at a time (340px card + 26px gap)
-const RAIL_STEP = 366;
-const railPrev = document.getElementById('rail-prev');
-const railNext = document.getElementById('rail-next');
-if(railPrev) railPrev.addEventListener('click', () => { railTX += RAIL_STEP; railIdle = 0; });
-if(railNext) railNext.addEventListener('click', () => { railTX -= RAIL_STEP; railIdle = 0; });
-
-// a real drag must not open a case study on release
-rail.addEventListener('click', e => {
-  if(railMoved > 8){ e.preventDefault(); e.stopPropagation(); }
-}, true);
-
-/* ──────────────────────────────────────────
    PROOF STATS — gentle count-up on reveal
 ────────────────────────────────────────── */
 const counters = document.querySelectorAll('.w-count');
@@ -574,10 +443,12 @@ if(counters.length){
 ────────────────────────────────────────── */
 let csActive = null, csPanel = null, csIO = null;
 
-function openCS(id){
+function openCS(id, push = true){
   const ov = document.getElementById(id);
-  if(!ov) return;
+  if(!ov || csActive) return;
+  if(push) history.pushState({cs:id}, '', '#' + id);
   csActive = ov;
+  if(lenis) lenis.stop();
   csPanel = ov.querySelector('.cs-panel');
   document.body.style.overflow = 'hidden';
   csPanel.scrollTop = 0;
@@ -598,19 +469,36 @@ function openCS(id){
   ov.querySelectorAll('.cs-rev').forEach(el => csIO.observe(el));
   csPanel.focus({preventScroll:true});
 }
+// closing via ✕ / Esc steps history back, so popstate does the actual close
 function closeCS(){
+  if(!csActive) return;
+  if(history.state && history.state.cs){ history.back(); return; }
+  hideCS();
+}
+function hideCS(){
   if(!csActive) return;
   csActive.classList.remove('open');
   if(csIO){ csIO.disconnect(); csIO = null; }
   csActive = null; csPanel = null;
+  if(lenis) lenis.start();
   document.body.style.overflow = '';
 }
 
-// open from any rail card that carries a case study
-rail.addEventListener('click', e => {
-  const card = e.target.closest('.pc[data-cs]');
-  if(card) openCS(card.dataset.cs);
+// open from any project card that carries a case study
+document.querySelectorAll('.project[data-cs]').forEach(card => card.addEventListener('click', e => {
+  e.preventDefault();
+  openCS(card.dataset.cs);
+}));
+// browser Back / Forward drive the case study too
+window.addEventListener('popstate', e => {
+  const id = e.state && e.state.cs;
+  if(id) openCS(id, false); else hideCS();
 });
+// a shared #cs-… link opens straight into that case study
+if(/^#cs-[a-z]+$/.test(location.hash) && document.getElementById(location.hash.slice(1))){
+  history.replaceState({cs:location.hash.slice(1)}, '', location.hash);
+  setTimeout(() => openCS(location.hash.slice(1), false), 300);
+}
 
 document.querySelectorAll('.cs-overlay').forEach(ov => {
   ov.querySelector('.cs-close').addEventListener('click', closeCS);
@@ -625,39 +513,36 @@ document.addEventListener('keydown', e => {
 /* ──────────────────────────────────────────
    CLIENTS LOGO TICKER — brands, continuous loop
 ────────────────────────────────────────── */
-// Instead of keying out the background, we detect each logo's own background
-// colour (sampled from the source PNG) and paint the card's logo tile that
-// exact colour — so the image's rectangular background merges seamlessly into
-// the card. No keying artifacts, works for dark-text logos too.
+// Logos are transparent PNGs prepared for the dark page (dark ink lightened), so tiles have no background.
 const BRANDS = [
   // ── Row 1 ──
-  {name:'Vaishali Agarwal', cat:'Fashion · Couture',   img:'logo/VaishaliAgarwal.png', bg:'#172e8a'},
-  {name:'Kaalii',           cat:'Fashion · Heritage',  img:'logo/Kaali.png',           bg:'#172e8a'},
-  {name:'Traditionally In', cat:'Fashion · Indian',    img:'logo/TraditionallyIn.png', bg:'#172e8a'},
-  {name:'Via Monte Milano', cat:'Fashion · Milano',    img:'logo/ViaMonteMilano.png',  bg:'#172e8a'},
-  {name:'Urli House',       cat:'Décor · Lifestyle',   img:'logo/Urli.png',            bg:'#172e8a'},
-  {name:'SFN Fight Night',  cat:'MMA · Combat Sport',  img:'logo/Sfn.png',             bg:'#172e8a'},
+  {name:'London Business School', cat:'Education · Global', img:'logo/Lbs.png'},
+  {name:'Vaishali Agarwal', cat:'Fashion · Couture',   img:'logo/VaishaliAgarwal.png'},
+  {name:'Via Monte Milano', cat:'Fashion · Milano',    img:'logo/ViaMonteMilano.png'},
+  {name:'Urli House',       cat:'Décor · Lifestyle',   img:'logo/Urli.png'},
+  {name:'SFN Fight Night',  cat:'MMA · Combat Sport',  img:'logo/Sfn.png'},
   // ── Row 2 ──
-  {name:'AIACA',            cat:'Artisans · NGO',      img:'logo/aiaca.png',           bg:'#1f2f72'},
-  {name:'Xalapa',           cat:'F&B · Mexican',       img:'logo/Xalapa.png',          bg:'#172e8a'},
-  {name:"Fresh'n Frozen",   cat:'F&B · Seafood',       img:'logo/FreshandFrozen.png',  bg:'#172e8a'},
-  {name:'Spicy South',      cat:'F&B · South Indian',  img:'logo/SpicySouth.png',      bg:'#172e8a'},
-  {name:'Curry & Wok',      cat:'F&B · Asian Fusion',  img:'logo/CurryWok.png',        bg:'#172e8a'},
-  {name:'F.Quad',           cat:'Architecture',        img:'logo/FQuad.png',           bg:'#172e8a'},
+  {name:'Xalapa',           cat:'F&B · Mexican',       img:'logo/Xalapa.png'},
+  {name:"Fresh'n Frozen",   cat:'F&B · Seafood',       img:'logo/FreshandFrozen.png'},
+  {name:'Spicy South',      cat:'F&B · South Indian',  img:'logo/SpicySouth.png'},
+  {name:'F.Quad',           cat:'Architecture',        img:'logo/FQuad.png'},
   // ── Row 4 ──
-  {name:'Pinaki Jewellers', cat:'Jewellery',           img:'logo/Pinaki.png',          bg:'#172e8a'},
-  {name:'Tibarumal & Sons', cat:'Jewellery · Bridal',  img:'logo/Tibarumal.png',       bg:'#172e8a'},
-  {name:'Avigna Jewels',    cat:'Jewellery · Luxury',  img:'logo/Avigna.png',          bg:'#172e8a'},
+  {name:'Pinaki Jewellers', cat:'Jewellery',           img:'logo/Pinaki.png'},
+  {name:'Tibarumal & Sons', cat:'Jewellery · Bridal',  img:'logo/Tibarumal.png'},
+  {name:'Avigna Jewels',    cat:'Jewellery · Luxury',  img:'logo/Avigna.png'},
 ];
 
-const clRail = document.getElementById('cl-rail');
-if(clRail){
-  const logos = BRANDS.map(b => `
-    <div class="cl-logo" title="${b.name}" style="background:${b.bg}">
+const logoTile = b => `
+    <div class="cl-logo" title="${b.name}">
       <img src="${ASSET_BASE}${b.img}" alt="${b.name} logo" loading="lazy" decoding="async"/>
-    </div>`).join('');
-  clRail.innerHTML = logos + logos;
-}
+    </div>`;
+const half = Math.ceil(BRANDS.length / 2);
+[['cl-row1', BRANDS.slice(0, half)], ['cl-row2', BRANDS.slice(half)]].forEach(([id, list]) => {
+  const row = document.getElementById(id);
+  if(!row) return;
+  const tiles = list.map(logoTile).join('');
+  row.innerHTML = tiles + tiles;   // duplicated for a seamless -50% loop
+});
 
 
 /* ──────────────────────────────────────────
@@ -667,6 +552,145 @@ const ro=new IntersectionObserver(entries=>{
   entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');ro.unobserve(e.target)}});
 },{threshold:.12});
 document.querySelectorAll('.rev').forEach(el=>ro.observe(el));
+
+/* ──────────────────────────────────────────
+   MOTION SYSTEM — Lenis smooth scroll + Motion
+   scroll-linked scenes. If either library is
+   missing, or the visitor prefers reduced
+   motion, the page stays static and fully
+   visible.
+────────────────────────────────────────── */
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const M = (!reduceMotion && window.Motion) || null;
+const clamp01 = v => v < 0 ? 0 : v > 1 ? 1 : v;
+const easeOut = k => 1 - Math.pow(1 - k, 3);
+const seg = (p, a, b) => easeOut(clamp01((p - a) / (b - a)));   // eased 0→1 inside [a,b]
+
+// Lenis: weighted wheel/trackpad scrolling on desktop; touch keeps native scroll.
+// Everything else (moon, nav, Motion scenes) reads window.scrollY, which Lenis drives.
+let lenis = null;
+if(window.Lenis && !reduceMotion){
+  lenis = new Lenis({autoRaf:true, lerp:.1});
+  lenis.stop();   // the preloader owns the screen until revealWebsite()
+  // case-study panels scroll natively inside the overlay
+  document.querySelectorAll('.cs-overlay').forEach(o => o.setAttribute('data-lenis-prevent', ''));
+}
+
+/* STATS — number ticker: counts up once the stats row is in view */
+const statNums = [...document.querySelectorAll('.st-num')];
+// lock each figure to its final width once fonts are in, so the "+" never jumps while counting
+document.fonts.ready.then(() => statNums.forEach(el => {
+  const now = el.textContent;
+  el.textContent = el.dataset.count; el.style.minWidth = el.offsetWidth + 'px'; el.textContent = now;
+}));
+if(M && statNums.length){
+  statNums.forEach(el => { el.textContent = '0'; });
+  const stopStats = M.inView('.about-stats', () => {
+    statNums.forEach((el, i) => M.animate(0, +el.dataset.count, {
+      duration:1.8, delay:.15 + i * .14, ease:[.16, 1, .3, 1],
+      onUpdate:v => { el.textContent = Math.round(v); }
+    }));
+    stopStats();
+  }, {amount:.5});
+}
+
+/* SERVICES — cursor spotlight on every card */
+const svcSec = document.getElementById('services');
+const svcStage = svcSec && svcSec.querySelector('.svc-stage');
+const svcHead = svcSec && svcSec.querySelector('.svc-head');
+const svcCards = [...document.querySelectorAll('.svc-g .svc-c')];
+svcCards.forEach(c => c.addEventListener('pointermove', e => {
+  const r = c.getBoundingClientRect();
+  c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+  c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+}));
+
+/* SERVICES — full-screen chapter. Desktop: the transparent stage is sticky inside
+   a 250vh section; progress runs 0 (section top at viewport bottom) → .4 (stage
+   pinned, full-screen) → 1 (unpins). The heading lands as the stage rises, the six
+   cards assemble around the pin point (done by ≈.6), then hold for reading.
+   Phones/tablets: no pin, each card rises as it scrolls into view. */
+if(M && svcStage){
+  const pinMQ = window.matchMedia('(min-width:901px) and (min-height:600px)');
+  let svcStops = [];
+  function svcReset(){
+    svcStops.forEach(stop => stop()); svcStops = [];
+    [svcStage, svcHead, ...svcCards].forEach(el => { el.style.opacity = el.style.translate = el.style.scale = el.style.clipPath = ''; });
+  }
+  function svcBind(){
+    svcReset();
+    if(pinMQ.matches){
+      svcHead.querySelectorAll('.rev').forEach(el => el.classList.add('vis'));
+      svcStops.push(M.scroll(p => {
+        const h = seg(p, .12, .32);
+        svcHead.style.opacity = h;
+        svcHead.style.translate = `0 ${(1 - h) * 40}px`;
+        svcCards.forEach((c, i) => {
+          const k = seg(p, .24 + i * .035, .42 + i * .035);
+          c.style.opacity = k;
+          c.style.translate = `0 ${(1 - k) * 70}px`;
+          c.style.scale = .94 + k * .06;
+        });
+      }, {target:svcSec, offset:['start end', 'end end']}));
+    } else {
+      svcStops = svcCards.map(c => M.scroll(
+        M.animate(c, {opacity:[0, 1], translate:['0 70px', '0 0']}, {ease:'linear'}),
+        {target:c, offset:['start 1', 'start .72']}
+      ));
+    }
+  }
+  svcBind();
+  pinMQ.addEventListener('change', svcBind);
+}
+
+/* HEADLINES — word-by-word reveal scrubbed by scroll (text-generate effect).
+   Accent spans move as one unit so their gradient text stays intact. */
+function splitWords(el){
+  const units = [];
+  [...el.childNodes].forEach(n => {
+    if(n.nodeType === 3){
+      const frag = document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach(t => {
+        if(!t) return;
+        if(/^\s+$/.test(t)){ frag.appendChild(document.createTextNode(t)); return; }
+        const w = document.createElement('span');
+        w.className = 'w-word'; w.textContent = t;
+        frag.appendChild(w); units.push(w);
+      });
+      n.replaceWith(frag);
+    } else if(n.nodeType === 1 && n.tagName !== 'BR'){
+      n.classList.add('w-word'); units.push(n);
+    }
+  });
+  return units;
+}
+if(M){
+  ['#about .sec-hl', '#work .sec-hl', '#clients .sec-hl', '#contact .sec-hl'].forEach(sel => {
+    const el = document.querySelector(sel);
+    if(!el) return;
+    el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim());
+    el.classList.remove('rev');
+    const words = splitWords(el), n = words.length;
+    M.scroll(p => {
+      words.forEach((w, i) => {
+        const a = i / n * .55, k = seg(p, a, a + .45);
+        w.style.opacity = .12 + k * .88;
+        w.style.translate = `0 ${(1 - k) * .35}em`;
+      });
+    }, {target:el, offset:['start .95', 'start .5']});
+  });
+
+  // hero recedes as the page scrolls away from it
+  const heroWrap = document.querySelector('.hero-wrap');
+  if(heroWrap) M.scroll(M.animate(heroWrap, {opacity:[1, 0], scale:[1, .92], translate:['0 0', '0 -80px']}, {ease:'linear'}),
+    {target:document.getElementById('hero'), offset:['start start', 'end start']});
+
+  // work header drifts slower than the project grid beneath it (parallax)
+  const wHdr = document.querySelector('#work .section-head');
+  if(wHdr) M.scroll(M.animate(wHdr, {translate:['0 70px', '0 -30px']}, {ease:'linear'}),
+    {target:document.getElementById('work'), offset:['start end', 'end start']});
+
+}
 
 /* ──────────────────────────────────────────
    MAIN ANIMATION LOOP
@@ -720,23 +744,48 @@ const introLoader = document.getElementById('intro-loader');
 function revealWebsite() {
   introLoader.classList.add('fade-out');
   document.body.classList.remove('loading-active');
+  if(lenis) lenis.start();
   lets.forEach(l => l.classList.remove('lit'));
 }
-setTimeout(revealWebsite, 4000);
+// the intro plays once per session; repeat visits and Back/Forward skip it
+// (an inline <head> script already hid it before first paint)
+if(document.documentElement.classList.contains('intro-seen')) revealWebsite();
+else {
+  try { sessionStorage.setItem('zv-intro', '1'); } catch(e) {}
+  setTimeout(revealWebsite, 4000);
+}
 
-const navLogo = document.getElementById('nav-logo');
-if (navLogo) {
-  navLogo.addEventListener('click', (e) => {
-    e.preventDefault();
-    introLoader.classList.remove('fade-out');
-    document.body.classList.add('loading-active');
-    setTimeout(() => { window.location.reload(); }, 150);
-  });
+// logos link home; on the home page they glide back to the top instead of reloading
+document.querySelectorAll('a.logo').forEach(a => a.addEventListener('click', e => {
+  if(a.pathname !== location.pathname) return;
+  e.preventDefault();
+  if(lenis) lenis.scrollTo(0); else window.scrollTo({top:0, behavior:'smooth'});
+  if(location.hash) history.pushState(null, '', location.pathname);
+}));
+
+/* ──────────────────────────────────────────
+   SMALL DETAILS — India clock, footer year
+────────────────────────────────────────── */
+const clock = document.getElementById('ist-clock');
+if(clock){
+  const fmt = new Intl.DateTimeFormat('en-IN', {timeZone:'Asia/Kolkata', hour:'2-digit', minute:'2-digit', hour12:false});
+  const tick = () => { clock.textContent = fmt.format(new Date()) + ' IST'; };
+  tick(); setInterval(tick, 30000);
 }
-const preloaderLogo = document.getElementById('preloader-logo');
-if (preloaderLogo) {
-  preloaderLogo.addEventListener('click', () => { window.location.reload(); });
-}
+const yearEl = document.getElementById('year');
+if(yearEl) yearEl.textContent = new Date().getFullYear();
+
+/* ──────────────────────────────────────────
+   BRIEF FORM — opens a pre-filled email
+   (no backend; swap for a form plugin later)
+────────────────────────────────────────── */
+const briefForm = document.getElementById('briefForm');
+if(briefForm) briefForm.addEventListener('submit', e => {
+  e.preventDefault();
+  const d = new FormData(briefForm), v = k => d.get(k) || 'Not selected';
+  const body = `Service: ${v('service')}\nTimeline: ${v('timeline')}\nIndustry: ${v('industry')}\nBudget: ${v('budget')}\n\nName:\nBrand / company:\nAnything else we should know:`;
+  location.href = `mailto:Zenvia.connect@gmail.com?subject=${encodeURIComponent('New project brief — Zenvya')}&body=${encodeURIComponent(body)}`;
+});
 
 requestAnimationFrame(loop);
 
